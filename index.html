@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muhammad Amirul Aiman — DevOps Engineer Learner</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@300;400;600&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #0d0f14;
+      --surface:   #131720;
+      --border:    #1e2535;
+      --accent:    #00d4ff;
+      --accent2:   #7c3aed;
+      --text:      #e2e8f0;
+      --muted:     #64748b;
+      --tag-bg:    #1a2236;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Subtle grid background */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 48px 48px;
+      opacity: 0.35;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Glow blobs */
+    body::after {
+      content: '';
+      position: fixed;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,212,255,.07) 0%, transparent 70%);
+      top: -100px; left: -100px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 540px;
+      padding: 2.5rem 2.25rem 2rem;
+      box-shadow: 0 0 0 1px rgba(0,212,255,.06), 0 32px 64px rgba(0,0,0,.55);
+    }
+
+    /* Top accent bar */
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 2.5rem; right: 2.5rem;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), var(--accent2), transparent);
+      border-radius: 0 0 2px 2px;
+    }
+
+    /* Header row */
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .avatar {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent2), var(--accent));
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.5rem; font-weight: 700;
+      color: #fff;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .avatar::after {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: 50%;
+      border: 1.5px solid var(--accent);
+      opacity: .5;
+    }
+
+    .name-block { flex: 1; min-width: 0; }
+
+    .name {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -.01em;
+      line-height: 1.3;
+      word-break: break-word;
+    }
+
+    .role {
+      margin-top: .3rem;
+      font-size: .78rem;
+      font-weight: 400;
+      color: var(--accent);
+      font-family: 'JetBrains Mono', monospace;
+      letter-spacing: .04em;
+    }
+
+    .role::before { content: '> '; opacity: .5; }
+
+    /* Divider */
+    .divider {
+      border: none;
+      height: 1px;
+      background: var(--border);
+      margin: 1.5rem 0;
+    }
+
+    /* Section label */
+    .section-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .65rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: .85rem;
+    }
+
+    /* Skills grid */
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .skill-tag {
+      background: var(--tag-bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: .28rem .65rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .72rem;
+      color: var(--text);
+      transition: border-color .2s, color .2s;
+      cursor: default;
+      white-space: nowrap;
+    }
+
+    .skill-tag:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Fact block */
+    .fact-block {
+      background: rgba(0,212,255,.04);
+      border: 1px solid rgba(0,212,255,.12);
+      border-radius: 10px;
+      padding: .9rem 1rem;
+    }
+
+    .fact-block p {
+      font-size: .82rem;
+      line-height: 1.65;
+      color: #94a3b8;
+    }
+
+    .fact-block p span {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Status dot */
+    .status {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      margin-top: 1.5rem;
+      font-size: .72rem;
+      color: var(--muted);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 6px #22c55e;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: .45; }
+    }
+
+    /* Fade-in on load */
+    .card { animation: fadein .5s ease both; }
+
+    @keyframes fadein {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 400px) {
+      .card { padding: 2rem 1.25rem 1.5rem; }
+      .name { font-size: .92rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+
+    <div class="header">
+      <div class="avatar">MA</div>
+      <div class="name-block">
+        <div class="name">Muhammad Amirul Aiman</div>
+        <div class="role">DevOps Engineer Learner</div>
+      </div>
+    </div>
+
+    <hr class="divider" />
+
+    <div class="section-label">// kemahiran</div>
+    <div class="skills">
+      <span class="skill-tag">Linux</span>
+      <span class="skill-tag">Git</span>
+      <span class="skill-tag">GitHub</span>
+      <span class="skill-tag">Docker</span>
+      <span class="skill-tag">AWS</span>
+      <span class="skill-tag">Cloudflare</span>
+      <span class="skill-tag">CI/CD</span>
+      <span class="skill-tag">Terraform</span>
+      <span class="skill-tag">Ansible</span>
+      <span class="skill-tag">Prometheus</span>
+      <span class="skill-tag">Grafana</span>
+    </div>
+
+    <hr class="divider" />
+
+    <div class="section-label">// tentang saya</div>
+    <div class="fact-block">
+      <p>
+        <span>Komunikasi yang baik</span> dengan pasukan adalah keutamaan saya.
+        Saya suka mempelajari teknologi baharu, terutamanya dalam bidang
+        <span>DevOps &amp; Cloud</span> — sentiasa bersedia untuk berkembang
+        dan menghadapi cabaran baharu.
+      </p>
+    </div>
+
+    <div class="status">
+      <div class="dot"></div>
+      <span>open to opportunities</span>
+    </div>
+
+  </div>
+</body>
+</html>
