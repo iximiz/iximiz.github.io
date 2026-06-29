@@ -1,283 +1,402 @@
 <!DOCTYPE html>
-<html lang="ms">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Muhammad Amirul Aiman — DevOps Engineer Learner</title>
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@300;400;600&display=swap');
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title id="page-title">Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
 
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+<script>
+/* ============================================================
+   ✏️  BAHAGIAN UNTUK DIEDIT — tukar maklumat di sini sahaja
+   ============================================================ */
 
-    :root {
-      --bg:        #0d0f14;
-      --surface:   #131720;
-      --border:    #1e2535;
-      --accent:    #00d4ff;
-      --accent2:   #7c3aed;
-      --text:      #e2e8f0;
-      --muted:     #64748b;
-      --tag-bg:    #1a2236;
+const CONFIG = {
+
+  /* --- Maklumat Peribadi --- */
+  name:     "Muhammad Amirul Aiman",
+  role:     "Aspiring DevOps & Cloud Engineer",
+  location: "Seberang Perai, Pulau Pinang",
+  email:    "muamirulaiman@gmail.com",
+  phone:    "+60103730657",
+  linkedin: "https://www.linkedin.com/in/amiruldzz/",
+  github:   "https://github.com/iximiz",
+
+  /* --- Ringkasan / About --- */
+  about: `Aspiring DevOps and Cloud Engineer with hands-on experience in automation, data workflow optimization, and operational reporting systems. Currently expanding technical skills in AWS, Linux, Git, Docker, CI/CD, and Infrastructure as Code through structured DevOps bootcamp training. Strong interest in cloud infrastructure, system reliability, and automation-driven engineering practices.`,
+
+  /* --- Kemahiran (kumpulan + senarai) --- */
+  skills: [
+    {
+      group: "Cloud & Infrastructure",
+      items: ["AWS (EC2, S3, IAM, VPC, ECR)", "Linux System Administration", "Cloudflare", "Docker", "Terraform", "Ansible"]
+    },
+    {
+      group: "Monitoring & Observability",
+      items: ["Prometheus", "Grafana"]
+    },
+    {
+      group: "Version Control & CI/CD",
+      items: ["Git", "GitHub", "CI/CD Pipelines"]
+    },
+    {
+      group: "Automation & Development",
+      items: ["Google Apps Script", "AppSheet", "Python (PCEP Certified)", "Bash Scripting"]
+    },
+    {
+      group: "Data & Reporting",
+      items: ["Google Sheets", "Looker Studio", "Power BI", "Microsoft Excel"]
+    },
+    {
+      group: "Professional Skills",
+      items: ["Problem Solving & RCA", "Process Improvement", "Cross-Functional Collaboration", "Adaptability & Continuous Learning"]
     }
+  ],
 
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'Inter', sans-serif;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 2rem 1rem;
-      position: relative;
-      overflow-x: hidden;
+  /* --- Pengalaman Kerja --- */
+  experience: [
+    {
+      company:  "BizLink Technology (S.E.A)",
+      role:     "Process Quality Engineer",
+      period:   "April 2025 – Present",
+      points: [
+        "Developed automation solutions using Google Apps Script and AppSheet to reduce manual reporting processes.",
+        "Automated data collection workflows, converting raw operational data into real-time dashboards.",
+        "Drove Root Cause Analysis (RCA) activities across Engineering, Production, and Quality teams.",
+        "Provided operational leadership to a team of 35 QC technicians for quality inspection activities.",
+        "Designed standardized workflows and escalation procedures for production issue management."
+      ]
+    },
+    {
+      company:  "Lakaran Cinta Sistem",
+      role:     "Web Development Intern",
+      period:   "Jul 2023 – Oct 2023",
+      points: [
+        "Developed responsive websites with clean HTML/CSS code.",
+        "Built an economical smartphone website and optimized user experiences.",
+        "Developed a secure Java-based login page for user authentication."
+      ]
     }
+  ],
 
-    /* Subtle grid background */
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background-image:
-        linear-gradient(var(--border) 1px, transparent 1px),
-        linear-gradient(90deg, var(--border) 1px, transparent 1px);
-      background-size: 48px 48px;
-      opacity: 0.35;
-      pointer-events: none;
-      z-index: 0;
+  /* --- Projek --- */
+  projects: [
+    {
+      title: "Production Quality Automation System",
+      company: "BizLink Technology",
+      desc: "Automated rejection management and reporting workflow using Google Apps Script, Google Sheets, and AppSheet. Reduced manual admin tasks through automated ID generation, RCCA templates, and dashboard reporting.",
+      tags: ["Google Apps Script", "AppSheet", "Google Sheets", "Looker Studio"]
+    },
+    {
+      title: "DevOps Engineer Bootcamp",
+      company: "Infratify (Ongoing)",
+      desc: "Hands-on labs covering Linux administration, Git/GitHub workflows, AWS fundamentals (EC2, S3, IAM, VPC, ECR), and Cloudflare. Currently expanding to Docker, CI/CD, Terraform, Ansible, Prometheus, and Grafana.",
+      tags: ["Linux", "AWS", "Git", "Docker", "Terraform", "Ansible", "Cloudflare"]
     }
+  ],
 
-    /* Glow blobs */
-    body::after {
-      content: '';
-      position: fixed;
-      width: 600px; height: 600px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(0,212,255,.07) 0%, transparent 70%);
-      top: -100px; left: -100px;
-      pointer-events: none;
-      z-index: 0;
+  /* --- Pendidikan --- */
+  education: [
+    {
+      institution: "Universiti Malaysia Perlis (UniMAP)",
+      degree:       "Bachelor of Computer Engineering (Hons.)",
+      period:       "Oct 2020 – Jul 2024",
+      cgpa:         "CGPA: 3.21"
+    },
+    {
+      institution: "Politeknik Sultan Mizan Zainal Abidin",
+      degree:       "Diploma in Electronics Engineering (Computer)",
+      period:       "Jun 2017 – Jun 2020",
+      cgpa:         "CGPA: 2.91"
     }
+  ],
 
-    .card {
-      position: relative;
-      z-index: 1;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      width: 100%;
-      max-width: 540px;
-      padding: 2.5rem 2.25rem 2rem;
-      box-shadow: 0 0 0 1px rgba(0,212,255,.06), 0 32px 64px rgba(0,0,0,.55);
+  /* --- Sijil --- */
+  certifications: [
+    {
+      name: "PCEP – Certified Entry-Level Python Programmer",
+      date: "Jan 2025",
+      url:  "https://verify.openedg.org/?id=vE8v.jfL8.Bk22"
+    },
+    {
+      name: "Microsoft Power BI Data Analyst (PL-300)",
+      date: "Feb 2025",
+      url:  "https://learn.microsoft.com/en-us/users/amirulaiman-8595/credentials/1b118453d51ef40a"
+    },
+    {
+      name: "Root Cause Analysis for Problem Solving (DreamCatcher Consulting)",
+      date: "Aug 2025",
+      url:  "https://digitalbadge.dreamcatcher.asia/certificate/mLdBL08zyqd"
+    },
+    {
+      name: "APU Certified Data Analyst Associate",
+      date: "Dec 2024",
+      url:  ""
     }
+  ],
 
-    /* Top accent bar */
-    .card::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 2.5rem; right: 2.5rem;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, var(--accent), var(--accent2), transparent);
-      border-radius: 0 0 2px 2px;
-    }
+  /* --- Bahasa --- */
+  languages: [
+    { lang: "Malay",   level: "Native" },
+    { lang: "English", level: "Intermediate" }
+  ]
 
-    /* Header row */
-    .header {
-      display: flex;
-      align-items: center;
-      gap: 1.25rem;
-      margin-bottom: 1.75rem;
-    }
+};
+/* ============================================================
+   ✏️  HABIS BAHAGIAN EDIT — jangan ubah kod di bawah ini
+   ============================================================ */
+</script>
 
-    .avatar {
-      width: 72px; height: 72px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--accent2), var(--accent));
-      display: flex; align-items: center; justify-content: center;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 1.5rem; font-weight: 700;
-      color: #fff;
-      flex-shrink: 0;
-      position: relative;
-    }
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    .avatar::after {
-      content: '';
-      position: absolute;
-      inset: -3px;
-      border-radius: 50%;
-      border: 1.5px solid var(--accent);
-      opacity: .5;
-    }
+  :root {
+    --bg:       #0b0e14;
+    --surf:     #111520;
+    --surf2:    #161c2a;
+    --border:   #1e2840;
+    --accent:   #38bdf8;
+    --accent2:  #818cf8;
+    --green:    #34d399;
+    --text:     #e2e8f0;
+    --muted:    #64748b;
+    --tag:      #0f1929;
+  }
 
-    .name-block { flex: 1; min-width: 0; }
+  html { scroll-behavior: smooth; }
 
-    .name {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 1.05rem;
-      font-weight: 700;
-      letter-spacing: -.01em;
-      line-height: 1.3;
-      word-break: break-word;
-    }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
 
-    .role {
-      margin-top: .3rem;
-      font-size: .78rem;
-      font-weight: 400;
-      color: var(--accent);
-      font-family: 'JetBrains Mono', monospace;
-      letter-spacing: .04em;
-    }
+  body::before {
+    content:''; position:fixed; inset:0; pointer-events:none; z-index:0;
+    background-image:
+      linear-gradient(rgba(56,189,248,.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(56,189,248,.04) 1px, transparent 1px);
+    background-size: 52px 52px;
+  }
 
-    .role::before { content: '> '; opacity: .5; }
+  .wrap { position:relative; z-index:1; max-width:900px; margin:0 auto; padding:2.5rem 1.5rem 5rem; }
 
-    /* Divider */
-    .divider {
-      border: none;
-      height: 1px;
-      background: var(--border);
-      margin: 1.5rem 0;
-    }
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(11,14,20,.9);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: .85rem 2rem;
+  }
+  nav .brand { font-family:'JetBrains Mono',monospace; font-size:.8rem; font-weight:700; color:var(--accent); letter-spacing:.06em; }
+  nav ul { list-style:none; display:flex; gap:1.75rem; }
+  nav ul a { text-decoration:none; font-size:.75rem; font-weight:500; color:var(--muted); letter-spacing:.06em; text-transform:uppercase; transition:color .2s; }
+  nav ul a:hover { color:var(--accent); }
 
-    /* Section label */
-    .section-label {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: .65rem;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: .85rem;
-    }
+  .hero { padding:4rem 0 3rem; display:flex; flex-direction:column; gap:.5rem; }
+  .hero-eyebrow { font-family:'JetBrains Mono',monospace; font-size:.72rem; color:var(--accent); letter-spacing:.14em; text-transform:uppercase; }
+  .hero-eyebrow::before { content:'> '; opacity:.5; }
+  .hero-name {
+    font-family:'JetBrains Mono',monospace;
+    font-size:clamp(1.8rem,5vw,2.8rem); font-weight:700; line-height:1.1;
+    background:linear-gradient(120deg,#e2e8f0 40%,var(--accent2));
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+  }
+  .hero-about { margin-top:1rem; max-width:640px; font-size:.9rem; color:#94a3b8; line-height:1.75; }
+  .hero-links { display:flex; flex-wrap:wrap; gap:.65rem; margin-top:1.25rem; }
+  .hero-links a {
+    display:inline-flex; align-items:center; gap:.4rem;
+    font-family:'JetBrains Mono',monospace; font-size:.72rem;
+    padding:.4rem .85rem; border-radius:6px;
+    border:1px solid var(--border); color:var(--muted);
+    text-decoration:none; transition:border-color .2s,color .2s;
+  }
+  .hero-links a:hover { border-color:var(--accent); color:var(--accent); }
+  .hero-links a svg { width:14px; height:14px; }
 
-    /* Skills grid */
-    .skills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: .5rem;
-      margin-bottom: 1.5rem;
-    }
+  .status-bar { display:inline-flex; align-items:center; gap:.5rem; font-family:'JetBrains Mono',monospace; font-size:.68rem; color:var(--green); margin-top:1.25rem; }
+  .dot { width:7px; height:7px; border-radius:50%; background:var(--green); box-shadow:0 0 6px var(--green); animation:pulse 2s ease-in-out infinite; }
+  @keyframes pulse { 0%,100%{opacity:1}50%{opacity:.4} }
 
-    .skill-tag {
-      background: var(--tag-bg);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: .28rem .65rem;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: .72rem;
-      color: var(--text);
-      transition: border-color .2s, color .2s;
-      cursor: default;
-      white-space: nowrap;
-    }
+  section { margin-top:4rem; }
+  .sec-label {
+    font-family:'JetBrains Mono',monospace; font-size:.65rem;
+    letter-spacing:.14em; text-transform:uppercase;
+    color:var(--accent); margin-bottom:1.5rem;
+    display:flex; align-items:center; gap:.75rem;
+  }
+  .sec-label::after { content:''; flex:1; height:1px; background:var(--border); }
 
-    .skill-tag:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
+  .skill-grid { display:flex; flex-direction:column; gap:1.1rem; }
+  .skill-group-title { font-size:.72rem; font-weight:600; color:var(--muted); letter-spacing:.08em; text-transform:uppercase; margin-bottom:.5rem; }
+  .tags { display:flex; flex-wrap:wrap; gap:.45rem; }
+  .tag { background:var(--tag); border:1px solid var(--border); border-radius:5px; padding:.26rem .65rem; font-family:'JetBrains Mono',monospace; font-size:.7rem; color:var(--text); cursor:default; transition:border-color .2s,color .2s; }
+  .tag:hover { border-color:var(--accent); color:var(--accent); }
 
-    /* Fact block */
-    .fact-block {
-      background: rgba(0,212,255,.04);
-      border: 1px solid rgba(0,212,255,.12);
-      border-radius: 10px;
-      padding: .9rem 1rem;
-    }
+  .exp-list { display:flex; flex-direction:column; gap:2rem; }
+  .exp-card { background:var(--surf); border:1px solid var(--border); border-radius:12px; padding:1.4rem 1.5rem; }
+  .exp-header { display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:.5rem; margin-bottom:.75rem; }
+  .exp-company { font-weight:600; font-size:.95rem; }
+  .exp-role { font-family:'JetBrains Mono',monospace; font-size:.72rem; color:var(--accent); margin-top:.15rem; }
+  .exp-period { font-family:'JetBrains Mono',monospace; font-size:.68rem; color:var(--muted); white-space:nowrap; }
+  .exp-points { list-style:none; display:flex; flex-direction:column; gap:.45rem; }
+  .exp-points li { font-size:.83rem; color:#94a3b8; padding-left:1rem; position:relative; }
+  .exp-points li::before { content:'—'; position:absolute; left:0; color:var(--accent); font-size:.7rem; top:.05em; }
 
-    .fact-block p {
-      font-size: .82rem;
-      line-height: 1.65;
-      color: #94a3b8;
-    }
+  .proj-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(380px,1fr)); gap:1.25rem; }
+  .proj-card { background:var(--surf); border:1px solid var(--border); border-radius:12px; padding:1.4rem 1.5rem; display:flex; flex-direction:column; gap:.75rem; transition:border-color .2s; }
+  .proj-card:hover { border-color:rgba(56,189,248,.35); }
+  .proj-title { font-weight:600; font-size:.95rem; }
+  .proj-company { font-family:'JetBrains Mono',monospace; font-size:.68rem; color:var(--accent2); }
+  .proj-desc { font-size:.82rem; color:#94a3b8; flex:1; }
 
-    .fact-block p span {
-      color: var(--text);
-      font-weight: 600;
-    }
+  .edu-list { display:flex; flex-direction:column; gap:1.25rem; }
+  .edu-card { background:var(--surf); border:1px solid var(--border); border-radius:12px; padding:1.2rem 1.5rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.5rem; }
+  .edu-inst { font-weight:600; font-size:.9rem; }
+  .edu-deg { font-size:.8rem; color:#94a3b8; margin-top:.2rem; }
+  .edu-right { text-align:right; }
+  .edu-period { font-family:'JetBrains Mono',monospace; font-size:.68rem; color:var(--muted); }
+  .edu-cgpa { font-family:'JetBrains Mono',monospace; font-size:.75rem; color:var(--green); margin-top:.2rem; }
 
-    /* Status dot */
-    .status {
-      display: flex;
-      align-items: center;
-      gap: .5rem;
-      margin-top: 1.5rem;
-      font-size: .72rem;
-      color: var(--muted);
-      font-family: 'JetBrains Mono', monospace;
-    }
+  .cert-list { display:flex; flex-direction:column; gap:.75rem; }
+  .cert-card { background:var(--surf); border:1px solid var(--border); border-radius:10px; padding:1rem 1.25rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.5rem; }
+  .cert-name { font-size:.85rem; font-weight:500; }
+  .cert-right { display:flex; align-items:center; gap:.75rem; flex-shrink:0; }
+  .cert-date { font-family:'JetBrains Mono',monospace; font-size:.68rem; color:var(--muted); }
+  .cert-link { font-family:'JetBrains Mono',monospace; font-size:.65rem; color:var(--accent); border:1px solid rgba(56,189,248,.25); padding:.2rem .55rem; border-radius:4px; text-decoration:none; transition:background .2s; }
+  .cert-link:hover { background:rgba(56,189,248,.1); }
 
-    .dot {
-      width: 7px; height: 7px;
-      border-radius: 50%;
-      background: #22c55e;
-      box-shadow: 0 0 6px #22c55e;
-      animation: pulse 2s ease-in-out infinite;
-    }
+  .lang-row { display:flex; gap:1rem; flex-wrap:wrap; }
+  .lang-card { background:var(--surf); border:1px solid var(--border); border-radius:10px; padding:.8rem 1.25rem; font-size:.82rem; }
+  .lang-name { font-weight:600; }
+  .lang-level { font-family:'JetBrains Mono',monospace; font-size:.68rem; color:var(--accent2); margin-top:.15rem; }
 
-    @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50%       { opacity: .45; }
-    }
+  footer { margin-top:5rem; border-top:1px solid var(--border); padding:2rem 0; text-align:center; font-family:'JetBrains Mono',monospace; font-size:.68rem; color:var(--muted); }
 
-    /* Fade-in on load */
-    .card { animation: fadein .5s ease both; }
-
-    @keyframes fadein {
-      from { opacity: 0; transform: translateY(16px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    @media (max-width: 400px) {
-      .card { padding: 2rem 1.25rem 1.5rem; }
-      .name { font-size: .92rem; }
-    }
-  </style>
+  @media(max-width:600px){
+    nav ul { display:none; }
+    .proj-grid { grid-template-columns:1fr; }
+    .edu-card { flex-direction:column; }
+    .edu-right { text-align:left; }
+  }
+</style>
 </head>
 <body>
-  <div class="card">
 
-    <div class="header">
-      <div class="avatar">MA</div>
-      <div class="name-block">
-        <div class="name">Muhammad Amirul Aiman</div>
-        <div class="role">DevOps Engineer Learner</div>
-      </div>
-    </div>
+<nav>
+  <span class="brand" id="nav-brand"></span>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#certifications">Certs</a></li>
+  </ul>
+</nav>
 
-    <hr class="divider" />
+<div class="wrap">
 
-    <div class="section-label">// kemahiran</div>
-    <div class="skills">
-      <span class="skill-tag">Linux</span>
-      <span class="skill-tag">Git</span>
-      <span class="skill-tag">GitHub</span>
-      <span class="skill-tag">Docker</span>
-      <span class="skill-tag">AWS</span>
-      <span class="skill-tag">Cloudflare</span>
-      <span class="skill-tag">CI/CD</span>
-      <span class="skill-tag">Terraform</span>
-      <span class="skill-tag">Ansible</span>
-      <span class="skill-tag">Prometheus</span>
-      <span class="skill-tag">Grafana</span>
-    </div>
-
-    <hr class="divider" />
-
-    <div class="section-label">// tentang saya</div>
-    <div class="fact-block">
-      <p>
-        <span>Komunikasi yang baik</span> dengan pasukan adalah keutamaan saya.
-        Saya suka mempelajari teknologi baharu, terutamanya dalam bidang
-        <span>DevOps &amp; Cloud</span> — sentiasa bersedia untuk berkembang
-        dan menghadapi cabaran baharu.
-      </p>
-    </div>
-
-    <div class="status">
-      <div class="dot"></div>
-      <span>open to opportunities</span>
-    </div>
-
+  <div class="hero" id="about">
+    <div class="hero-eyebrow" id="hero-role"></div>
+    <h1 class="hero-name" id="hero-name"></h1>
+    <p class="hero-about" id="hero-about"></p>
+    <div class="hero-links" id="hero-links"></div>
+    <div class="status-bar"><span class="dot"></span><span>Open to opportunities</span></div>
   </div>
+
+  <section id="skills">
+    <div class="sec-label">// Skills</div>
+    <div class="skill-grid" id="skill-grid"></div>
+  </section>
+
+  <section id="experience">
+    <div class="sec-label">// Experience</div>
+    <div class="exp-list" id="exp-list"></div>
+  </section>
+
+  <section id="projects">
+    <div class="sec-label">// Projects</div>
+    <div class="proj-grid" id="proj-grid"></div>
+  </section>
+
+  <section id="education">
+    <div class="sec-label">// Education</div>
+    <div class="edu-list" id="edu-list"></div>
+  </section>
+
+  <section id="certifications">
+    <div class="sec-label">// Certifications</div>
+    <div class="cert-list" id="cert-list"></div>
+  </section>
+
+  <section id="languages">
+    <div class="sec-label">// Languages</div>
+    <div class="lang-row" id="lang-row"></div>
+  </section>
+
+  <footer id="footer"></footer>
+</div>
+
+<script>
+document.getElementById('page-title').textContent = CONFIG.name + ' — Portfolio';
+document.getElementById('nav-brand').textContent   = '> ' + CONFIG.name.split(' ').slice(-1)[0].toUpperCase();
+document.getElementById('hero-role').textContent   = CONFIG.role;
+document.getElementById('hero-name').textContent   = CONFIG.name;
+document.getElementById('hero-about').textContent  = CONFIG.about;
+
+const linkDefs = [
+  { label:'Email',    href:'mailto:'+CONFIG.email,    icon:'<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>' },
+  { label:'LinkedIn', href:CONFIG.linkedin,           icon:'<path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>' },
+  { label:'GitHub',   href:CONFIG.github,             icon:'<path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/>' },
+  { label:CONFIG.phone, href:'tel:'+CONFIG.phone.replace(/\s/g,''), icon:'<path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.12 2.18 2 2 0 012.11 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.09a16 16 0 006 6l.46-.46a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>' }
+];
+const linksEl = document.getElementById('hero-links');
+linkDefs.forEach(l => {
+  const a = document.createElement('a');
+  a.href = l.href; a.target = '_blank'; a.rel = 'noopener';
+  a.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${l.icon}</svg>${l.label}`;
+  linksEl.appendChild(a);
+});
+
+const sg = document.getElementById('skill-grid');
+CONFIG.skills.forEach(s => {
+  const div = document.createElement('div');
+  div.innerHTML = `<div class="skill-group-title">${s.group}</div><div class="tags">${s.items.map(i=>`<span class="tag">${i}</span>`).join('')}</div>`;
+  sg.appendChild(div);
+});
+
+const el = document.getElementById('exp-list');
+CONFIG.experience.forEach(e => {
+  el.innerHTML += `<div class="exp-card"><div class="exp-header"><div><div class="exp-company">${e.company}</div><div class="exp-role">${e.role}</div></div><div class="exp-period">${e.period}</div></div><ul class="exp-points">${e.points.map(p=>`<li>${p}</li>`).join('')}</ul></div>`;
+});
+
+const pg = document.getElementById('proj-grid');
+CONFIG.projects.forEach(p => {
+  pg.innerHTML += `<div class="proj-card"><div><div class="proj-title">${p.title}</div><div class="proj-company">${p.company}</div></div><div class="proj-desc">${p.desc}</div><div class="tags">${p.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div></div>`;
+});
+
+const edu = document.getElementById('edu-list');
+CONFIG.education.forEach(e => {
+  edu.innerHTML += `<div class="edu-card"><div><div class="edu-inst">${e.institution}</div><div class="edu-deg">${e.degree}</div></div><div class="edu-right"><div class="edu-period">${e.period}</div><div class="edu-cgpa">${e.cgpa}</div></div></div>`;
+});
+
+const cl = document.getElementById('cert-list');
+CONFIG.certifications.forEach(c => {
+  cl.innerHTML += `<div class="cert-card"><div class="cert-name">${c.name}</div><div class="cert-right"><span class="cert-date">${c.date}</span>${c.url?`<a class="cert-link" href="${c.url}" target="_blank" rel="noopener">verify ↗</a>`:''}</div></div>`;
+});
+
+const lr = document.getElementById('lang-row');
+CONFIG.languages.forEach(l => {
+  lr.innerHTML += `<div class="lang-card"><div class="lang-name">${l.lang}</div><div class="lang-level">${l.level}</div></div>`;
+});
+
+document.getElementById('footer').textContent = `© ${new Date().getFullYear()} ${CONFIG.name} · ${CONFIG.location}`;
+</script>
 </body>
 </html>
